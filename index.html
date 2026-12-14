@@ -417,11 +417,13 @@ function hijriString(date) {
     const f = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
       day: 'numeric', month: 'long', year: 'numeric'
     });
-    return f.format(date) + ' هـ';
+    const s = f.format(date);
+    return /هـ$/.test(s) ? s : s + ' هـ';
   } catch (e) {}
   try {
     const f = new Intl.DateTimeFormat('ar', { calendar: 'islamic', day: 'numeric', month: 'long', year: 'numeric' });
-    return f.format(date) + ' هـ';
+    const s = f.format(date);
+    return /هـ$/.test(s) ? s : s + ' هـ';
   } catch (e) {}
   // حساب حسابي احتياطي
   const jd = Math.floor(julianDay(date.getFullYear(), date.getMonth() + 1, date.getDate()) + 0.5);
@@ -593,7 +595,7 @@ function tick() {
     $('#nextName').textContent = next.name;
     $('#countdown').textContent = fmtDur(next.date - now);
     $('#nextAt').textContent = `الأذان ${fmtTime(next.date)} • ${next.date.toDateString() === now.toDateString() ? 'اليوم' : 'غداً'}`;
-    $('#nextTimeShort').textContent = `بعد ${fmtTime(next.date)}`;
+    $('#nextTimeShort').textContent = `الموعد ${fmtTime(next.date)}`;
   } else {
     $('#nextName').textContent = '—';
     $('#countdown').textContent = '--:--:--';
@@ -907,6 +909,7 @@ function updateOnline() {
 
 /* ================= التشغيل ================= */
 function init() {
+  state.dayStamp = new Date().getDate();
   renderTabs(); renderAdhkar(); renderNotif();
   registerSW();
   updateOnline();

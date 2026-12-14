@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="رفيق الصلاة">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12312a"/>
+      <stop offset="1" stop-color="#07120e"/>
+    </linearGradient>
+    <linearGradient id="moon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2dc9b"/>
+      <stop offset="1" stop-color="#d4af63"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <circle cx="256" cy="256" r="196" fill="none" stroke="#1e4437" stroke-width="8"/>
+  <path d="M300 96a152 152 0 1 0 0 304 122 122 0 0 1 0-304z" fill="url(#moon)"/>
+  <g fill="#39c98f">
+    <rect x="196" y="300" width="120" height="96" rx="10"/>
+    <path d="M256 300c0-30 26-44 26-44s26 14 26 44z"/>
+    <circle cx="256" cy="352" r="12" fill="#0d241c"/>
+    <rect x="246" y="368" width="20" height="28" rx="8" fill="#0d241c"/>
+    <rect x="214" y="230" width="12" height="66" rx="5"/>
+    <rect x="238" y="216" width="10" height="80" rx="5"/>
+    <rect x="264" y="216" width="10" height="80" rx="5"/>
+    <rect x="286" y="230" width="12" height="66" rx="5"/>
+  </g>
+  <circle cx="256" cy="200" r="7" fill="#e0c073"/>
+</svg>
